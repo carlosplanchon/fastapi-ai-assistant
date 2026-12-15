@@ -175,7 +175,7 @@ uv run pytest -m ui
 
 GitHub Actions runs all these checks on every push to `main` and on every pull request, with Python 3.11 to 3.15. It also checks that `static/app.css` is up to date, builds the wheel and checks that it ships the chat template and its stylesheet. See `.github/workflows/ci.yml`.
 
-Dependabot opens weekly pull requests to update the CI actions and `uv.lock`, skipping releases younger than a week (security fixes are not delayed). It doesn't cover the frontend libraries in `index.html` (to update one, change its version and its `integrity` hash together) or the Tailwind CLI (see [Styles](#styles)).
+Dependabot opens monthly pull requests to update the CI actions and `uv.lock`, skipping releases younger than a week (security fixes are not delayed). It doesn't cover the frontend libraries in `index.html` (to update one, change its version and its `integrity` hash together) or the Tailwind CLI (see [Styles](#styles)).
 
 ### Styles
 
@@ -204,7 +204,7 @@ uv run python scripts/smoke_test.py   # ✓ or ✗ per check; exit code 1 if any
 ```bash
 fastapi-ai-assistant/
 ├── .github/
-│   ├── dependabot.yml      # Weekly updates for the CI actions and uv.lock
+│   ├── dependabot.yml      # Monthly updates for the CI actions and uv.lock
 │   └── workflows/
 │       └── ci.yml          # Lint, type checks, tests, stylesheet check and wheel build
 ├── src/fastapi_ai_assistant/
